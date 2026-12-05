@@ -2,24 +2,28 @@ import StatusCard from '../components/StatusCard';
 import { DEVICE_STATUS_CARDS, HARDWARE_MODULES } from '../data/sampleData';
 import './Pages.css';
 
-export default function DeviceStatusView() {
+export default function DeviceStatusView({
+  deviceStatusCards = DEVICE_STATUS_CARDS,
+}) {
+  const espCard = deviceStatusCards.find((c) => c.id === 'esp32') || deviceStatusCards[0];
+
   return (
     <div className="page-stack">
       <div className="page-header-block">
         <div>
           <h2 className="page-title">Device Status</h2>
           <p className="page-subtitle">
-            Hardware telemetry overview for Unit #SPB-ECE-01 (sample placeholder values).
+            Hardware telemetry overview for Unit #SPB-ECE-01.
           </p>
         </div>
-        <span className="status-badge status-badge--danger">
+        <span className={`status-badge status-badge--${espCard.tone}`}>
           <span className="status-dot" />
-          ESP32 Offline
+          ESP32 {espCard.value}
         </span>
       </div>
 
       <div className="status-cards-grid">
-        {DEVICE_STATUS_CARDS.map((card) => (
+        {deviceStatusCards.map((card) => (
           <StatusCard
             key={card.id}
             label={card.label}

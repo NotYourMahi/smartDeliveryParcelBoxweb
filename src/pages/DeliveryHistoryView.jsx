@@ -5,11 +5,13 @@ import './Pages.css';
 
 const FILTERS = ['All', 'Unlocked', 'Delivered', 'Failed', 'Expired'];
 
-export default function DeliveryHistoryView() {
+export default function DeliveryHistoryView({
+  activityItems = RECENT_ACTIVITY,
+}) {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [query, setQuery] = useState('');
 
-  const filteredItems = RECENT_ACTIVITY.filter((item) => {
+  const filteredItems = activityItems.filter((item) => {
     const matchesStatus =
       selectedFilter === 'All' || item.status === selectedFilter;
     const normalizedQuery = query.trim().toLowerCase();

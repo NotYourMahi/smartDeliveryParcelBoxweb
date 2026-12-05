@@ -9,6 +9,8 @@ export default function DashboardView({
   secondsLeft,
   onRegenerateOtp,
   otpHelperMessage,
+  deviceStatusCards = DEVICE_STATUS_CARDS,
+  activityItems = RECENT_ACTIVITY,
   onNavigate,
 }) {
   return (
@@ -38,7 +40,7 @@ export default function DashboardView({
         </div>
 
         <div className="status-cards-grid">
-          {DEVICE_STATUS_CARDS.map((card) => (
+          {deviceStatusCards.map((card) => (
             <StatusCard
               key={card.id}
               label={card.label}
@@ -53,7 +55,7 @@ export default function DashboardView({
 
       {/* 3. Recent Activity */}
       <RecentActivity
-        items={RECENT_ACTIVITY.slice(0, 4)}
+        items={activityItems.slice(0, 4)}
         onViewAll={() => onNavigate('history')}
       />
     </div>
